@@ -1,6 +1,6 @@
 # PROBLEM
 Jaizu manually centered Pokémon icons for Gens 1 - 5. This has already been merged.
-PSF used a Photoshop script to center all Pokémon icons.
+PSF used a Photoshop script to center all Pokémon icons, [on the branch align_icons](https://github.com/PokemonSanFran/pokeemerald-expansion/tree/align_icons)
 They both appear to be acceptable, but they are _different_.
 
 # OPTIONS
@@ -13,8 +13,8 @@ D) Reject all Script Icons, rework the script, and try again
 
 # OPINION
 IMHO:
+* We should not just throw away the manual work of Jaizu, which rules out A.
 * They should all be uniformly centered, which rules out B.
-* We should not just throw away the manual work of Jaizu.
 * Option C seems to be the "best" option right now, but we have to make sure that person centers the icons like Jaizu. There is also no timeline for when this will happen.
 * Option D is an option, but I would need somebody to work with me on this to figure out another intelligent approach.
 
