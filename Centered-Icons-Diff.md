@@ -7,8 +7,11 @@ They both appear to be acceptable, but they are _different_.
 There are a few options:
 
 A) Overwrite Jaizu with Script Icons
+
 B) Reject Script Icons for Gen 1 - 5, Accept Script Icons Gen 6+
+
 C) Reject all Script Icons, have them done by hand
+
 D) Reject all Script Icons, rework the script, and try again
 
 # OPINION
