@@ -167,6 +167,8 @@ Close mGBA.
 
 # Adding Music
 
+Once you've done the above, you can ignore it all forever. If you want to bookmark _just_ the instructions for entering music, you can use [this link](https://github.com/PokemonSanFran/pokeemerald-expansion/wiki/Testing-Songs-Tutorial#adding-music).
+
 1. Make sure you're the game's root directory.
 
 	`cd ~/psf-expansion/`
