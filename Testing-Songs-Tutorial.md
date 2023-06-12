@@ -3,6 +3,45 @@
 * I am assuming, when you install Linux, you will choose the name pascal. If not any commands that use the word pascal will need to be replaced with the name you chose.
 * I wrote this assuming you have close to zero computer skill, sorry if its too basic. 😅
 * When [🎦] appears, I've created a gif for this portion. Click the 🎦 to watch.
+* When you see a diff, you should be adding the green text (if any) and removing the red text (if any). You should not be adding the plus and minus symbols. For example.
+
+## Original (what it looked like)
+```
+Red's team on Mt. Silver is:
+* Pikachu
+* Snorlax
+* Venusaur
+* Charizard
+* Blastoise
+* Espeon
+```
+
+## Diff (the changes to be made)
+```diff
+Red's team on Mt. Silver is:
+* Pikachu
+* Snorlax
+* Venusaur
+* Charizard
+* Blastoise
+-* Espeon
++* Lapras
+```
+
+## New (what it should look like when done)
+```diff
+Red's team on Mt. Silver is:
+* Pikachu
+* Snorlax
+* Venusaur
+* Charizard
+* Blastoise
+* Lapras
+```
+
+
+
+
 
 # Windows Terminal
 1. Open Microsoft Store app from the Start Menu and search for Windows Terminal. Click Get and install Windows Terminal. When its done, click Open.
@@ -92,10 +131,10 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
-+ # Build the game using all the available cores, then kill mGBA if its open, then open the file pokeemerald.gba.
-+ alias makegame="(make -s -j$((`nproc`+1)) 2>&1) && (cmd.exe /c Taskkill /IM 'mGBA.exe' && cmd.exe /c Taskkill /IM 'mGBA.exe' ; /mnt/c/Windows/System32/cmd.exe /C start '\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba')"
++# Build the game using all the available cores, then kill mGBA if its open, then open the file pokeemerald.gba.
++alias makegame="(make -s -j$((`nproc`+1)) 2>&1) && (cmd.exe /c Taskkill /IM 'mGBA.exe' && cmd.exe /c Taskkill /IM 'mGBA.exe' ; /mnt/c/Windows/System32/cmd.exe /C start '\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba')"
 +
-# Add an "alert" alias for long running commands.  Use like so:
+#Add an "alert" alias for long running commands.  Use like so:
 ```	
 
 8. Reload the bash terminal.
@@ -190,7 +229,7 @@ $(MID_SUBDIR)/mus_pascal_masterdojo.s: %.s: %.mid
 #define MUS_PASCAL_ECRUTEAK         611
 #define MUS_PASCAL_OPELUCID         612
 #define MUS_PASCAL_MASTERDOJO       613
-#define MUS_BATTLE_FINALS 			614
++#define MUS_BATTLE_FINALS         614
 ```	
 
 8. Open **data/scripts/debug.inc** in your text editor and make the following changes. The name you use must match the name used in the last step. Save and close the file.
