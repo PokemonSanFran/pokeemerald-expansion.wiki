@@ -5,11 +5,12 @@
 * When [🎦] appears, I've created a gif for this portion. Click the 🎦 to watch.
 
 # Windows Terminal
-1. Open Microsoft Store app from the Start Menu and search for Windows Terminal. Click Get and install Windows Terminal.
+1. Open Microsoft Store app from the Start Menu and search for Windows Terminal. Click Get and install Windows Terminal. When its done, click Open.
 2. I suggest setting it as your default terminal program [🎦](https://i.imgur.com/2t6o8Xv.gif), but this is not required.
+3. Close Windows Terminal.
 
 # WSL
-1. Open Windows Terminal with elevated permissions by searching for it in the Start Menu, right clicking, and choosing "More > Open as Administrator".
+1. Open Windows Terminal with elevated permissions by searching for it in the Start Menu, right clicking, and choosing "More > Open as Administrator". (More may not appear.)
 2. Enable the Windows Subsystem for Linux.
 
 	`dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart`
