@@ -33,9 +33,9 @@
 
 If this returns VERSION 1, then run
 
-	`wsl --set-version Ubuntu 2`
+	wsl --set-version Ubuntu 2
 
-If this returns VERSION 2, then you do not need to do anything different.	
+If this returns VERSION 2, then you do not need to do anything.	
 
 # Ubuntu
 1. Once the installation finishes, close all terminal windows.
@@ -92,13 +92,13 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
-+ # Build the game using all the available cores, then kill mGBA, then open the game that was just built.
++ # Build the game using all the available cores, then kill mGBA if its open, then open the file pokeemerald.gba.
 + alias makegame="(make -s -j$((`nproc`+1)) 2>&1) && (cmd.exe /c Taskkill /IM 'mGBA.exe' && cmd.exe /c Taskkill /IM 'mGBA.exe' ; /mnt/c/Windows/System32/cmd.exe /C start '\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba')"
 +
 # Add an "alert" alias for long running commands.  Use like so:
 ```	
 
-8. Reset windows terminal.
+8. Reload the bash terminal.
 
 	`exec bash`
 
