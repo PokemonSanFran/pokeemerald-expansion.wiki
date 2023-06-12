@@ -19,37 +19,46 @@
 
 	`dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart`
 
-4. Make WSL2 the default version.
+5. Install Ubuntu. Another window may open after you run this command, which is fine. One of the windows will ask for a username and password. It can be whatever you want, but you will need to remember the password. When the typing the password, the characters won't appear as you type them. That's okay. 
 
-	`wsl --set-default-version 2`
+	`wsl.exe --install Ubuntu`
 
-5. Install Ubuntu. Another window will open after you run this command, which is fine.
+6. Leave WSL and go back to Powershell.
 
-	`wsl.exe --install -d Ubuntu`
+	`exit`
+
+7. Check the WSL version.
+
+	`wsl --list -v`
+
+If this returns VERSION 1, then run
+
+	`wsl --set-version Ubuntu 2`
+
+If this returns VERSION 2, then you do not need to do anything different.	
 
 # Ubuntu
-1. The new window will ask for a username and password. It can be whatever you want, but you will need to remember the password. When the typing the password, the characters won't appear as you type them. That's okay. 
-2. Once the installation finishes, close both terminal windows.
-3. Open a new Windows Terminal (not elevated permissions)  [🎦](https://i.imgur.com/KpZaZOa.gif)
-4. I suggest making Ubuntu the default profile [🎦](https://i.imgur.com/gNO8CDs.gif).
-5. Update Ubuntu. You'll need to enter your password.
+1. Once the installation finishes, close all terminal windows.
+2. Open a new Windows Terminal (not elevated permissions), and open an Ubuntu tab. [🎦](https://i.imgur.com/9ZlUDHP.gif)
+3. I suggest making Ubuntu the default profile [🎦](https://i.imgur.com/gNO8CDs.gif).
+4. Update Ubuntu. You'll need to enter your password.
 
 	`sudo apt update -y && sudo apt upgrade -y`
 
-6. Install build-essential, git, libpng-dev, and zip. You'll need to enter your password, and when asked, type y and hit Enter.
+5. Install build-essential, git, libpng-dev, and zip. You might need to enter your password, and when asked, type y and hit Enter.
 
-	`sudo apt install build-essential git libpng-dev unzip`
+	`sudo apt install build-essential git libpng-dev zip`
 
-7. Install devkitPro. You'll need to enter your password, and when asked, type y and hit Enter.
+6. Install devkitPro. You'll need to enter your password, and when asked, type y and hit Enter.
 
 	`wget https://apt.devkitpro.org/install-devkitpro-pacman && chmod +x install-devkitpro-pacman && sudo ./install-devkitpro-pacman`
 
-8. Install GBA Development Package. You'll need hit Enter when presented with a list of options, and then and when asked, type y and hit Enter.
+7. Install GBA Development Package. You'll need hit Enter when presented with a list of options, and then and when asked, type y and hit Enter.
 
 	`sudo dkp-pacman -S gba-dev`
 
-9. Close Windows Terminal, then open it again.
-10. Check that devkitpro and devkitARM are installed in the right places. Your output should look identical to this. [🎦](https://i.imgur.com/t7Jt86G.gif)
+8. Close Windows Terminal, then open it again.
+9. Check that devkitpro and devkitARM are installed in the right places. Your output should look identical to this. [🎦](https://i.imgur.com/t7Jt86G.gif)
 
 	`echo $DEVKITPRO ; echo $DEVKITARM`
 
@@ -67,7 +76,7 @@ should return
 
 	`git clone https://github.com/pret/agbcc ; git clone https://github.com/PokemonSanFran/pokeemerald-expansion psf-expansion`
 
-3. Go into agbcc's directory, run the build script, and then install agbcc into our project folder.
+3. Go into agbcc's directory, run the build script, and then install agbcc into our project folder. While this runs, you can move onto step 4.
 
 	`cd agbcc && ./build.sh && ./install.sh ../psf-expansion`
 
@@ -84,7 +93,7 @@ alias la='ls -A'
 alias l='ls -CF'
 
 + # Build the game using all the available cores, then kill mGBA, then open the game that was just built.
-+ alias makegame="(make -s -j$((`nproc`+1)) 2>&1) && (cmd.exe /c Taskkill /IM 'mGBA.exe' && cmd.exe /c Taskkill /IM 'mGBA.exe' ; /mnt/c/Windows/System32/cmd.exe /C start '\\\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba')"
++ alias makegame="(make -s -j$((`nproc`+1)) 2>&1) && (cmd.exe /c Taskkill /IM 'mGBA.exe' && cmd.exe /c Taskkill /IM 'mGBA.exe' ; /mnt/c/Windows/System32/cmd.exe /C start '\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba')"
 +
 # Add an "alert" alias for long running commands.  Use like so:
 ```	
@@ -93,64 +102,79 @@ alias l='ls -CF'
 
 	`exec bash`
 
-9. Switch to the Pascal Soundfont branch.
+9. Switch to the Pascal Soundfont branch and download notecharts. (We need to get these info .aif format... someday.)
 
-	`cd psf-expansion && git checkout pascal-soundfont-expansion`
+	`cd ~/psf-expansion && git checkout pascal-soundfont-expansion && wget https://files.catbox.moe/nccjbp.zip -O ~/psf-expansion/sound/notecharts/nccjbp.zip`
 
-12. [Download the notecharts zip](https://files.catbox.moe/nccjbp.zip), and then copy them into \\\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\sound\notecharts. This will take a _while_. We need to get these info .aif format... someday.
-
-13. Clean up the old notecharts, unzip the new notecharts into the correct folder, and then delete the zip.
+10. Clean up the old notecharts, unzip the new notecharts into the correct folder, and then delete the zip.
 
 	`rm sound/notecharts/notechart-29.dmp && rm sound/notecharts/notechart-48.dmp && unzip sound/notecharts/nccjbp.zip && rm sound/notecharts/nccjbp.zip`
 
-13. Build the game [🎦](https://i.imgur.com/hF0qdz0.gif). After entering this command, mGBA should open with Pokémon Emerald.
+11. Build the game [🎦](https://i.imgur.com/hF0qdz0.gif). After entering this command, and a few minutes, mGBA should open with Pokémon Emerald.
 
 	`makegame`
 
-14. Customize your keyboard controls in mGBA. In MGBA, go to Tools > Settings > Keyboard.
+ If it doesn't you'll need to manually open mGBA. Press Win+R and enter: 
+
+ 	`\\wsl.localhost\Ubuntu\home\pascal\psf-expansion\pokeemerald.gba`
+
+12. Customize your keyboard controls in mGBA. In MGBA, go to Tools > Settings > Keyboard.
 
 Click "Set All" in the middle, and then as each button on the GBA is highlighted, press the keyboard key you want mapped to that button.
 
 On the left side of the currently open screen, go to Shortcuts > Emulation > Fast forward (held) [🎦](https://i.imgur.com/WI8nNqI.gif) and set a key there. This will make things speed up when this key is held down.
 
+Close mGBA.
+
 # Adding Music
 
 1. Make sure you're the game's root directory.
 
-	`cd ~/psf-expansion`
+	`cd ~/psf-expansion/`
 
-2. Create the arrangement. Make sure your midi filename has no spaces or parenthesis. For our example, we'll be using **mus_pascal_center.mid**.
+2. Create the arrangement. Make sure your midi filename has no spaces or parenthesis. For our example, we'll be using **mus_battle_finals.mid**.
 
 3. Save / export the song [🎦](https://i.imgur.com/zlews6i.gif) into the **sound/songs/midi** folder of the project. This may take a while.
 
 4. Open **sound/song_table.inc** in your text editor and make the following changes at the bottom of the file. Save and close the file.
 
 ```diff
-	song ph_nurse_blend, 2, 2
-	song ph_nurse_held, 2, 2
-	song ph_nurse_solo, 2, 2
-+   song mus_pascal_center, 0, 0
+    song mus_pascal_center, 0, 0
+    song mus_pascal_ecruteak, 0, 0
+    song mus_pascal_opelucid, 0, 0
+    song mus_pascal_masterdojo, 0, 0
++   song mus_battle_finals, 0, 0
 ```	
 
 > The first 0 represents which music player you are using. 0 is used for background music, and 1-3 are used for sound effects. Each music player can only be playing one thing at a time, so multiple sound effect players are needed to be able to have multiple sound effects play at once. If you're adding a sound effect, use on of those three sound effect players. The second 0 here has, as of yet, an unknown purpose. It's always the same number as the prior number, so just stick with that.
 
-5. Open **ld_script.txt** in your text editor and make the following changes at the bottom of the file. Save and close the file.
+5. Open **ld_script.txt** in your text editor and make the following changes. Save and close the file.
 
 ```diff
-        sound/songs/midi/ph_nurse_blend.o(.rodata);
-        sound/songs/midi/ph_nurse_held.o(.rodata);
-        sound/songs/midi/ph_nurse_solo.o(.rodata);
-+		sound/songs/midi/mus_pascal_center.o(.rodata);
+        sound/songs/midi/mus_pascal_center.o(.rodata);
+        sound/songs/midi/mus_pascal_ecruteak.o(.rodata);
+        sound/songs/midi/mus_pascal_opelucid.o(.rodata);
+        sound/songs/midi/mus_pascal_masterdojo.o(.rodata);
++       sound/songs/midi/mus_battle_finals.o(.rodata)
     } =0
 ```	
 
 6. Open **songs.mk** in your text editor and make the following changes at the bottom of the file. Save and close the file.
 
 ```diff
-$(MID_SUBDIR)/se_dex_search.s: %.s: %.mid
-	$(MID) $< $@ -E -R$(STD_REVERB) -G127 -v100 -P5
+$(MID_SUBDIR)/mus_pascal_center.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V092
 
-+$(MID_SUBDIR)/mus_pascal_center.s: %.s: %.mid
+$(MID_SUBDIR)/mus_pascal_ecruteak.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V092
+
+$(MID_SUBDIR)/mus_pascal_opelucid.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V092
+
+$(MID_SUBDIR)/mus_pascal_masterdojo.s: %.s: %.mid
+	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V092
+
++$(MID_SUBDIR)/mus_battle_finals.s: %.s: %.mid
 +	$(MID) $< $@ -E -R$(STD_REVERB) -G191 -V092 -P1
 ```	
 
@@ -162,21 +186,22 @@ $(MID_SUBDIR)/se_dex_search.s: %.s: %.mid
 7. Open **include/constants/songs.h** in your text editor and make the following changes at the bottom of the file. Save and close the file.
 
 ```diff
-#define PH_NURSE_BLEND              607
-#define PH_NURSE_HELD               608
-#define PH_NURSE_SOLO               609
-+ #define MUS_PASCAL_CENTER           610
+#define MUS_PASCAL_CENTER           610
+#define MUS_PASCAL_ECRUTEAK         611
+#define MUS_PASCAL_OPELUCID         612
+#define MUS_PASCAL_MASTERDOJO       613
+#define MUS_BATTLE_FINALS 			614
 ```	
 
 8. Open **data/scripts/debug.inc** in your text editor and make the following changes. The name you use must match the name used in the last step. Save and close the file.
 
 ```diff
 Debug_Script_1::
-+ playbgm MUS_PASCAL_CENTER, TRUE
++ 	playbgm MUS_PASCAL_CENTER, TRUE
 	end
 ```	
 
-9. Compile the game.
+9. Compile the game. Again, you may need to manually open the mGBA file.
 
 	`makegame`
 
@@ -184,7 +209,7 @@ Debug_Script_1::
 
 11. Press the **R_BUTTON** and **START_BUTTON** at the same time to open the debug menu [🎦](https://i.imgur.com/3Kx14ey.gif). Go to Scripts, and Script 1. Your song will begin playing!
 
-Note: If editing the text files is too slow, you can use a terminal based program like **nano**. I personally use **vim**, but its got a very steep learning curve. To edit files in **nano**, just run: 
+Note: If saving the text files is too slow, you can use a terminal based program like **nano**. I personally use **vim**, but its got a very steep learning curve. To edit files in **nano**, just run: 
 	`nano include/constants/songs.h`
 
 # Footnotes
