@@ -70,9 +70,7 @@ Red's team on Mt. Silver is:
 
 	`wsl --list -v`
 
-If this returns VERSION 1, then run
-
-	`wsl --set-version Ubuntu 2`
+If this returns VERSION 1, then run: `wsl --set-version Ubuntu 2`.
 
 If this returns VERSION 2, then you do not need to do anything.	
 
