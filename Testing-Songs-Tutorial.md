@@ -60,7 +60,7 @@ Red's team on Mt. Silver is:
 
 5. Install Ubuntu. Another window may open after you run this command, which is fine. One of the windows will ask for a username and password. It can be whatever you want, but you will need to remember the password. When the typing the password, the characters won't appear as you type them. That's okay. 
 
-	`wsl.exe --install Ubuntu`
+	`wsl --install -d Ubuntu`
 
 6. Leave WSL and go back to Powershell.
 
@@ -72,7 +72,7 @@ Red's team on Mt. Silver is:
 
 If this returns VERSION 1, then run
 
-	wsl --set-version Ubuntu 2
+	`wsl --set-version Ubuntu 2`
 
 If this returns VERSION 2, then you do not need to do anything.	
 
