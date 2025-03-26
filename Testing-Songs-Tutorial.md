@@ -254,3 +254,23 @@ Note: If saving the text files is too slow, you can use a terminal based program
 # Footnotes
 
 The last portion of this tutorial is just a simplified version of [How To Add, Edit, And Understand Music in Pokeemerald](https://www.pokecommunity.com/showthread.php?t=444317). Reading it might be useful to you for other decomp projects (and this one).
+
+# Appendix
+
+## [sound/song_table.inc](https://github.com/PokemonSanFran/pokeemerald-ghoulslash/blob/c426d4b50fc1154eb0b867b01c773609975ae834/sound/song_table.inc)
+```c
+    song mus_pascal_why_didnt_you_rat_me_out, 0, 0
+```
+> The first 0 represents which music player you are using. 0 is used for background music, and 1-3 are used for sound effects. Each music player can only be playing one thing at a time, so multiple sound effect players are needed to be able to have multiple sound effects play at once. If you're adding a sound effect, use on of those three sound effect players. The second 0 here has, as of yet, an unknown purpose. It's always the same number as the prior number, so just stick with that.
+
+## [sound/songs/midi/midi.cfg](https://github.com/PokemonSanFran/pokeemerald-ghoulslash/blob/c426d4b50fc1154eb0b867b01c773609975ae834/sound/songs/midi/midi.cfg)
+```c
+mus_pascal_why_didnt_you_rat_me_out.mid: -E -R50 -G191 -V092 -P1
+```
+> 50 is STD_REVERB means standard reverberation
+
+> G191 means voicegroup 191 (we only have 191 and 192)
+
+> V092 means master volume is 92
+
+> P1 means priority 1
